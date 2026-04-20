@@ -1,0 +1,71 @@
+[project]
+name = "forsmarty"
+version = "3.0.0.dev0"
+description = "CuporBot — Telegram task assistant. Windows-first, local storage."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+authors = [{ name = "Виктор", email = "komandin.viktor@gmail.com" }]
+license = { text = "Proprietary" }
+
+dependencies = [
+    "aiogram>=3.15,<4.0",
+    "aiosqlite>=0.20,<1.0",
+    "sqlalchemy>=2.0,<3.0",
+    "alembic>=1.13,<2.0",
+    "apscheduler>=3.10,<4.0",
+    "pydantic>=2.8,<3.0",
+    "pydantic-settings>=2.4,<3.0",
+    "structlog>=24.4,<26.0",
+    "openai>=1.40,<2.0",
+    "dateparser>=1.2,<2.0",
+    "pystray>=0.19,<1.0",
+    "pillow>=10.4,<12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2,<9.0",
+    "pytest-asyncio>=0.24,<1.0",
+    "freezegun>=1.5,<2.0",
+    "hypothesis>=6.112,<7.0",
+    "ruff>=0.6,<1.0",
+    "mypy>=1.11,<2.0",
+]
+build = [
+    "pyinstaller>=6.10,<7.0",
+]
+
+[project.scripts]
+forsmarty = "app.main:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.infrastructure.ai" = ["prompts/*.txt"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["alembic/"]
+
+[[tool.mypy.overrides]]
+module = ["pystray.*", "PIL.*", "dateparser.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
