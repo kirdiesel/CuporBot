@@ -9,14 +9,13 @@ from aiogram.exceptions import TelegramBadRequest
 from aiogram.types import CallbackQuery
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.application.ingest import IngestOutcome, IngestService
+from app.application.ingest import IngestService
 from app.application.tasks.create_and_dispatch import CreateAndDispatchUseCase
 from app.bot.callback_data import AmbiguityCallback
 from app.bot.premium_emoji import EID, pe
 from app.infrastructure.ai import TaskDetector
 from app.infrastructure.db.models import User
 from app.infrastructure.db.repositories import MessageRepository
-
 
 log = structlog.get_logger(__name__)
 router = Router(name="ambiguity")

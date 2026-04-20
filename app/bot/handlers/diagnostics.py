@@ -15,7 +15,6 @@ from app.bot.premium_emoji import EID, pe
 from app.domain import OPEN_STATUSES
 from app.infrastructure.db.models import Chat, Task
 
-
 router = Router(name="diagnostics")
 
 

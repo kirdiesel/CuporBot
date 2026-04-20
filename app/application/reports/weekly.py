@@ -6,12 +6,12 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from html import escape
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.bot.premium_emoji import EID, pe
-from app.domain import OPEN_STATUSES, TaskEventType
-from app.infrastructure.db.models import Chat, Task, TaskEvent, User
+from app.domain import OPEN_STATUSES
+from app.infrastructure.db.models import Chat, Task, User
 
 
 @dataclass(slots=True)

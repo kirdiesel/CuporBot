@@ -8,8 +8,9 @@ from __future__ import annotations
 import os
 import subprocess
 import threading
+from collections.abc import Callable
+from contextlib import suppress
 from dataclasses import dataclass
-from typing import Callable
 
 import pystray
 from PIL import Image, ImageDraw, ImageFont
@@ -81,10 +82,8 @@ class TrayApp:
         )
         self._icon.title = self._title()
         self._icon.icon = _render_icon("#4A90E2" if running else "#B33A3A")
-        try:
+        with suppress(Exception):
             self._icon.update_menu()
-        except Exception:
-            pass
 
     # ── меню ─────────────────────────────────────────────────────────────
     def _title(self) -> str:

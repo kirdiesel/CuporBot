@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from alembic import command
 from alembic.config import Config
 
+from alembic import command
 from app.paths import PROJECT_ROOT
 
 
@@ -26,7 +26,6 @@ def upgrade_to_head() -> None:
 def current_revision() -> str | None:
     cfg = _build_config()
     try:
-        from alembic.script import ScriptDirectory
         from alembic.runtime.migration import MigrationContext
         from sqlalchemy import create_engine
 
@@ -37,4 +36,4 @@ def current_revision() -> str | None:
         return None
 
 
-__all__ = ["upgrade_to_head", "current_revision", "Path"]
+__all__ = ["Path", "current_revision", "upgrade_to_head"]

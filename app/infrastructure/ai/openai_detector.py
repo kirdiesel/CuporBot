@@ -18,7 +18,6 @@ from app.infrastructure.ai.schemas import (
     DetectionResult,
 )
 
-
 log = structlog.get_logger(__name__)
 
 _PROMPT_PATH = Path(__file__).parent / "prompts" / "detect_task_v2.txt"
@@ -49,7 +48,7 @@ class OpenAITaskDetector:
                     {"role": "user", "content": user_payload},
                 ],
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             log.warning("ai.openai.request_failed", error=str(exc))
             return DetectionBatch(tasks=[], rationale_short="openai_error")
 
@@ -57,7 +56,7 @@ class OpenAITaskDetector:
             content = response.choices[0].message.content or "{}"
             parsed = json.loads(content)
             return _coerce_batch(parsed)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             log.warning("ai.openai.parse_failed", error=str(exc))
             return DetectionBatch(tasks=[], rationale_short="parse_error")
 

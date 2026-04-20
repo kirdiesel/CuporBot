@@ -7,8 +7,8 @@ from html import escape
 import structlog
 from aiogram import Bot, F, Router
 from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
-from aiogram.fsm.context import FSMContext
 from aiogram.filters.callback_data import CallbackData
+from aiogram.fsm.context import FSMContext
 from aiogram.types import (
     CallbackQuery,
     ForceReply,
@@ -18,23 +18,21 @@ from aiogram.types import (
 )
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.application.tasks.state_service import TaskStateService
 from app.bot.callback_data import TaskCallback
 from app.bot.fsm.groups import DelegationFSM
+from app.bot.keyboards.author_review import build_author_card_for_status
+from app.bot.keyboards.task_card import build_executor_card_sent
 from app.bot.premium_emoji import EID, pe
 from app.bot.services.task_cards import upsert_card
 from app.bot.texts.tasks import render_author_live_card, render_executor_card_sent
-from app.bot.keyboards.task_card import build_executor_card_sent
-from app.bot.keyboards.author_review import build_author_card_for_status
 from app.domain import TaskEventType
-from app.infrastructure.db.models import Task, User
+from app.infrastructure.db.models import User
 from app.infrastructure.db.repositories import (
     ChatMembershipRepository,
     TaskEventRepository,
     TaskRepository,
     UserRepository,
 )
-
 
 log = structlog.get_logger(__name__)
 router = Router(name="delegation")
@@ -130,7 +128,7 @@ async def on_reason_text(
         payload={"candidate_user_id": candidate.id, "reason": reason},
     )
 
-    with suppress(Exception):  # noqa: BLE001
+    with suppress(Exception):
         await message.delete()
     await message.answer(f"{pe(EID.CHECK)} Предложение передал автору.", parse_mode="HTML")
 
@@ -238,6 +236,7 @@ async def on_approve(
     # executor_dm_message_id. Потом уже обнуляем и шлём новую новому исполнителю.
     if old_assignee is not None and task.executor_dm_message_id is not None:
         from contextlib import suppress as _suppress
+
         from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
         with _suppress(TelegramBadRequest, TelegramForbiddenError):
             await bot.edit_message_text(

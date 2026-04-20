@@ -10,7 +10,7 @@
 """
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import suppress
 
 import structlog
 from aiogram import Bot, F, Router
@@ -18,22 +18,12 @@ from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
 from aiogram.types import ChatMemberUpdated
 from sqlalchemy.ext.asyncio import AsyncSession
 
-
-@contextmanager
-def suppress_telegram_errors():
-    try:
-        yield
-    except (TelegramBadRequest, TelegramForbiddenError):
-        pass
-
 from app.bot.premium_emoji import EID, pe
 from app.infrastructure.db.models import User
 from app.infrastructure.db.repositories import (
     ChatMembershipRepository,
     ChatRepository,
-    UserRepository,
 )
-
 
 router = Router(name="chat_lifecycle")
 log = structlog.get_logger(__name__)
@@ -109,7 +99,7 @@ async def _handle_join(
             f"{pe(EID.WRITE)} Управление задачами — кнопками в этой личке.\n\n"
             f"Настроить режим напоминаний и отчёт: /start → Настройки."
         )
-        with suppress_telegram_errors():
+        with suppress(TelegramBadRequest, TelegramForbiddenError):
             await bot.send_message(chat_id=actor.telegram_user_id, text=onboarding, parse_mode="HTML")
 
 

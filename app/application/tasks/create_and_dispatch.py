@@ -37,7 +37,6 @@ from app.infrastructure.ai import DetectionResult
 from app.infrastructure.db.models import Task, User
 from app.infrastructure.db.repositories import ChatMembershipRepository, TaskRepository, UserRepository
 
-
 log = structlog.get_logger(__name__)
 
 

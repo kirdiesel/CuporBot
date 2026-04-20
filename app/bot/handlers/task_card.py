@@ -42,7 +42,6 @@ from app.bot.texts.tasks import (
 from app.infrastructure.db.models import User
 from app.infrastructure.db.repositories import ChatRepository, TaskRepository, UserRepository
 
-
 log = structlog.get_logger(__name__)
 router = Router(name="task_card")
 # Router-уровневый filter убран — проверка в handler'ах (callback.message может
@@ -168,7 +167,7 @@ async def on_decline_reason(
     users = UserRepository(session)
     author = await users.get(task.author_user_id) if task.author_user_id else None
 
-    with suppress(Exception):  # noqa
+    with suppress(Exception):
         await message.delete()
 
     await upsert_card(

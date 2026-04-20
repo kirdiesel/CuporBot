@@ -14,6 +14,7 @@ from __future__ import annotations
 import asyncio
 import signal
 import sys
+from contextlib import suppress
 from datetime import datetime
 
 import structlog
@@ -30,7 +31,6 @@ from app.infrastructure.tray import TrayApp
 from app.logging import configure_logging, get_logger
 from app.paths import CONFIG_PATH, ensure_data_dirs
 from app.ui_setup import run_first_run_wizard
-
 
 log: structlog.stdlib.BoundLogger
 
@@ -109,10 +109,8 @@ async def _run_polling(container: Container, stop_event: asyncio.Event) -> None:
         log.info("shutdown.initiated")
         await container.dispatcher.stop_polling()
         polling_task.cancel()
-        try:
+        with suppress(asyncio.CancelledError, Exception):
             await polling_task
-        except (asyncio.CancelledError, Exception):  # noqa: BLE001
-            pass
         container.scheduler.shutdown(wait=True)
         await container.bot.session.close()
         await container.engine.dispose()

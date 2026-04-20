@@ -33,7 +33,6 @@ from app.bot.texts.task_list import (
 from app.infrastructure.db.models import User
 from app.infrastructure.db.repositories import ChatRepository, TaskRepository, UserRepository
 
-
 log = structlog.get_logger(__name__)
 router = Router(name="menu")
 

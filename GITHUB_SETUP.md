@@ -33,7 +33,7 @@ git remote add origin https://github.com/<your-user>/CuporBot.git
 git push -u origin main
 ```
 
-После пуша CI запустится автоматически — увидите вкладку `Actions` с прогоном lint + tests + сборкой EXE.
+После пуша CI запустится автоматически — увидите вкладку `Actions` с прогоном lint + tests. Сборка EXE стартует следующим job только если `lint-and-test` прошёл успешно.
 
 ## Шаг 3. Настроить GitHub Actions
 

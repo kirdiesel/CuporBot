@@ -7,7 +7,6 @@ from html import escape
 from app.bot.premium_emoji import EID, pe
 from app.infrastructure.db.models import Task, User
 
-
 _PRIORITY_LABEL = {
     "high": "высокий",
     "medium": "средний",
@@ -144,7 +143,7 @@ def render_executor_card_in_progress(task: Task, author: User) -> str:
     """После принятия — карточка с кнопкой Готово (Итер 4)."""
     lines = [
         f"{pe(EID.PAPERCLIP)} <b>#{task.id} · {escape(task.title)}</b>",
-        f"<i>Принята в работу.</i>",
+        "<i>Принята в работу.</i>",
         "",
         f"{pe(EID.PROFILE)} От: {_mention(author)}",
     ]
@@ -261,34 +260,34 @@ def render_author_live_card(
     if status == "new":
         # Ещё не отправлено исполнителю (например, DM-blocked).
         state = f"{pe(EID.BELL)} Ждёт, пока исполнитель откроет ЛС с ботом"
-        lines = [head, state, ""] + _body_lines()
+        lines = [head, state, "", *_body_lines()]
     elif status == "sent":
         state = f"{pe(EID.SEND_UP)} Поручено, ждём принятия"
-        lines = [head, state, ""] + _body_lines()
+        lines = [head, state, "", *_body_lines()]
     elif status in ("in_progress",):
         state = f"{pe(EID.WRITE)} В работе"
-        lines = [head, state, ""] + _body_lines()
+        lines = [head, state, "", *_body_lines()]
     elif status == "rework":
         state = f"{pe(EID.PENCIL)} На доработке"
-        lines = [head, state, ""] + _body_lines()
+        lines = [head, state, "", *_body_lines()]
         if rework_comment:
             lines.append("")
             lines.append(f"<blockquote expandable>{escape(rework_comment)}</blockquote>")
     elif status == "awaiting_acceptance":
         state = f"{pe(EID.GIFT)} Сдано, требуется проверка"
-        lines = [head, state, ""] + _body_lines()
+        lines = [head, state, "", *_body_lines()]
     elif status == "closed":
         state = f"{pe(EID.CHECK)} Выполнено"
-        lines = [head, state, ""] + _body_lines()
+        lines = [head, state, "", *_body_lines()]
     elif status == "declined":
         state = f"{pe(EID.CROSS)} Исполнитель отклонил"
-        lines = [head, state, ""] + _body_lines()
+        lines = [head, state, "", *_body_lines()]
     elif status == "canceled":
         state = f"{pe(EID.CROSS)} Отменено"
         lines = [head, state]
     else:
         state = f"Статус: {escape(status)}"
-        lines = [head, state, ""] + _body_lines()
+        lines = [head, state, "", *_body_lines()]
 
     if task.description:
         lines.append("")

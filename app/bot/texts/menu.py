@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from app.bot.premium_emoji import EID, pe
 
-
 PRODUCT_NAME = "Ассистент поручений"
 
 

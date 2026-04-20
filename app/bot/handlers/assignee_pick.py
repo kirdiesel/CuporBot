@@ -39,7 +39,6 @@ from app.infrastructure.db.repositories import (
     UserRepository,
 )
 
-
 log = structlog.get_logger(__name__)
 router = Router(name="assignee_pick")
 # Router-уровневый filter убран — проверка в handler'ах.

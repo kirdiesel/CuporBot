@@ -9,7 +9,6 @@ from __future__ import annotations
 import hashlib
 import re
 
-
 _STOP = {
     "нужно", "надо", "можно", "было", "были", "будет",
     "для", "при", "без", "нет", "как", "что", "это",

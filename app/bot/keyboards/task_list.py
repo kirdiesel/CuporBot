@@ -7,7 +7,6 @@ from app.bot.callback_data import HomeCallback, TaskCallback
 from app.bot.premium_emoji import EID
 from app.infrastructure.db.models import Task
 
-
 _STATUS_PREFIX: dict[str, str] = {
     "new":                   "🔔",
     "sent":                  "↗",

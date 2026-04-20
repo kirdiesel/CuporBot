@@ -26,7 +26,6 @@ from app.bot.texts.tasks import render_author_live_card, render_executor_card_se
 from app.infrastructure.db.models import User
 from app.infrastructure.db.repositories import TaskRepository, UserRepository
 
-
 log = structlog.get_logger(__name__)
 router = Router(name="start")
 
@@ -98,6 +97,7 @@ async def _handle_take_deeplink(
         # Optimistic claim: сразу пишем в БД с условием WHERE assignee IS NULL.
         # Если двое кликнули одновременно, только один получит 1 affected row.
         from sqlalchemy import update as sa_update
+
         from app.infrastructure.db.models import Task as TaskModel
         res = await session.execute(
             sa_update(TaskModel)
@@ -130,8 +130,8 @@ async def _handle_take_deeplink(
     # с «Отметить выполненной» (если он уже IN_PROGRESS после claim-а).
     if author is not None:
         if task.status == "in_progress":
-            from app.bot.texts.tasks import render_executor_card_in_progress
             from app.bot.keyboards.task_card import build_executor_card_in_progress
+            from app.bot.texts.tasks import render_executor_card_in_progress
             exec_text = render_executor_card_in_progress(task, author)
             exec_markup = build_executor_card_in_progress(task.id)
         else:
@@ -156,9 +156,9 @@ async def _handle_take_deeplink(
 
     # Chat-card — если была опубликована, перевести в фазу C (в работе, без кнопок).
     if task.group_card_message_id is not None and author is not None:
-        from app.infrastructure.db.repositories import ChatRepository
         from app.bot.services.group_card import upsert_group_card
         from app.bot.texts.group_card import render_group_phase_c
+        from app.infrastructure.db.repositories import ChatRepository
         chat_obj = await ChatRepository(session).get(task.chat_id)
         if chat_obj is not None:
             await upsert_group_card(

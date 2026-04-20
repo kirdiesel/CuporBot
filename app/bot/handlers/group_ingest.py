@@ -26,7 +26,6 @@ from app.application.tasks.create_and_dispatch import CreateAndDispatchUseCase
 from app.config import Settings, load_from_ini
 from app.infrastructure.ai import TaskDetector
 
-
 log = structlog.get_logger(__name__)
 
 router = Router(name="group_ingest")
@@ -106,6 +105,7 @@ async def on_group_text_message(
     # ambiguity не показываем (чтобы не стрелять в автора N prompts'ами).
     if not confident and len(maybe) == 1:
         from contextlib import suppress as _sup
+
         from app.bot.keyboards.ambiguity import build_ambiguity_prompt
         from app.bot.texts.tasks import render_ambiguity_prompt
         det = maybe[0]

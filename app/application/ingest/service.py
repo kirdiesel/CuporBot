@@ -33,7 +33,6 @@ from app.infrastructure.db.repositories import (
     UserRepository,
 )
 
-
 log = structlog.get_logger(__name__)
 
 
@@ -45,6 +44,10 @@ class IngestOutcome:
     detections: list[DetectionResult] = field(default_factory=list)
     created: bool = False            # первое ли это появление сообщения в ingest
     rationale: str | None = None     # общий комментарий детектора
+
+    @property
+    def detection(self) -> DetectionResult | None:
+        return self.detections[0] if self.detections else None
 
 
 class IngestService:
@@ -166,15 +169,14 @@ class IngestService:
         # Это гарантирует, что такая задача проходит через ambiguity-prompt —
         # автор явно подтверждает перед созданием. Защита от галлюцинаций.
         for t in batch.tasks:
-            if t.context_source_message_ids:
-                if t.confidence > 0.80:
-                    log.info(
-                        "ingest.context_derived_capped",
-                        from_confidence=t.confidence,
-                        to_confidence=0.80,
-                        context_ids=t.context_source_message_ids,
-                    )
-                    t.confidence = 0.80
+            if t.context_source_message_ids and t.confidence > 0.80:
+                log.info(
+                    "ingest.context_derived_capped",
+                    from_confidence=t.confidence,
+                    to_confidence=0.80,
+                    context_ids=t.context_source_message_ids,
+                )
+                t.confidence = 0.80
 
         # AI-лог: всегда пишем результат (даже пустой) — для аудита и метрик.
         await self._ai_logs.append(

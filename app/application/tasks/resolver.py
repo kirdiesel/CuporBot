@@ -21,7 +21,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.infrastructure.ai import DetectionResult
 from app.infrastructure.db.models import ChatMembership, User
 
-
 _WORD = re.compile(r"[A-Za-zА-Яа-яЁё]{3,}")
 
 

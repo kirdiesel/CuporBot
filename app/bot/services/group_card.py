@@ -14,7 +14,6 @@ from aiogram.types import InlineKeyboardMarkup
 
 from app.infrastructure.db.models import Chat, Task
 
-
 log = structlog.get_logger(__name__)
 
 

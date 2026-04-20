@@ -11,14 +11,14 @@ from app.infrastructure.ai.schemas import (
 )
 
 __all__ = [
-    "TaskDetector",
-    "StubTaskDetector",
-    "OpenAITaskDetector",
-    "build_detector",
-    "DetectionRequest",
-    "DetectionResult",
-    "DetectionBatch",
-    "UserCandidate",
     "CandidateHint",
     "ContextMessage",
+    "DetectionBatch",
+    "DetectionRequest",
+    "DetectionResult",
+    "OpenAITaskDetector",
+    "StubTaskDetector",
+    "TaskDetector",
+    "UserCandidate",
+    "build_detector",
 ]

@@ -25,7 +25,6 @@ from app.bot.texts.settings import (
 from app.infrastructure.db.models import User
 from app.infrastructure.db.repositories import ChatRepository, ChatSettingsRepository
 
-
 log = structlog.get_logger(__name__)
 router = Router(name="chat_settings")
 

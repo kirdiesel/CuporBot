@@ -10,8 +10,8 @@ from app.infrastructure.db.repositories.users import UserRepository
 
 __all__ = [
     "AIDecisionLogRepository",
-    "ChatRepository",
     "ChatMembershipRepository",
+    "ChatRepository",
     "ChatSettingsRepository",
     "MessageRepository",
     "SentReminderRepository",

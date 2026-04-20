@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 _configured = False
 
 
-def configure_logging(settings: "Settings") -> None:
+def configure_logging(settings: Settings) -> None:
     """Initialize structlog + stdlib logging. Idempotent."""
     global _configured
     if _configured:

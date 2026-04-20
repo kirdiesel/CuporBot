@@ -22,9 +22,8 @@ from app.bot.callback_data import TaskCallback
 from app.bot.fsm.groups import ClarificationFSM
 from app.bot.premium_emoji import EID, pe
 from app.domain import TaskEventType
-from app.infrastructure.db.models import ClarificationSession, Task, User
+from app.infrastructure.db.models import ClarificationSession, User
 from app.infrastructure.db.repositories import TaskEventRepository, TaskRepository, UserRepository
-
 
 log = structlog.get_logger(__name__)
 router = Router(name="clarification")
@@ -109,7 +108,7 @@ async def on_question_text(
         expires_at=datetime.now() + timedelta(hours=48),
     ))
 
-    with suppress(Exception):  # noqa: BLE001
+    with suppress(Exception):
         await message.delete()
 
     await message.answer(
@@ -189,7 +188,7 @@ async def on_answer_text(
         payload={"text": answer},
     )
 
-    with suppress(Exception):  # noqa: BLE001
+    with suppress(Exception):
         await message.delete()
 
     await message.answer(f"{pe(EID.CHECK)} Ответ передан.", parse_mode="HTML")

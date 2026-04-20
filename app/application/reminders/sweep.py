@@ -31,10 +31,8 @@ from app.infrastructure.db.models import Task
 from app.infrastructure.db.repositories import (
     SentReminderRepository,
     TaskEventRepository,
-    TaskRepository,
     UserRepository,
 )
-
 
 log = structlog.get_logger(__name__)
 
@@ -53,7 +51,6 @@ async def sweep_once(session_factory: async_sessionmaker, bot: Bot) -> None:
 
 
 async def _sweep_in_session(session: AsyncSession, bot: Bot) -> None:
-    tasks_repo = TaskRepository(session)
     events_repo = TaskEventRepository(session)
     sent_repo = SentReminderRepository(session)
     users_repo = UserRepository(session)
@@ -231,7 +228,6 @@ async def _maybe_decay_signals(session: AsyncSession) -> None:
     """Decay весов user_signals раз в сутки: weight *= 0.98, удалить < 0.1."""
     from sqlalchemy import delete as sa_delete
     from sqlalchemy import text as sa_text
-    from sqlalchemy import select as sa_select
 
     from app.infrastructure.db.models import BotState, UserSignal
 

@@ -10,6 +10,8 @@
 """
 from __future__ import annotations
 
+from contextlib import suppress
+
 import structlog
 from aiogram import Bot, F, Router
 from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
@@ -29,7 +31,6 @@ from app.bot.keyboards.task_card import build_executor_card_in_progress
 from app.bot.services.group_card import upsert_group_card
 from app.bot.services.task_cards import upsert_card
 from app.bot.texts.group_card import (
-    render_group_phase_c,
     render_group_phase_e,
     render_group_rework_note,
 )
@@ -41,7 +42,6 @@ from app.bot.texts.tasks import (
 )
 from app.infrastructure.db.models import User
 from app.infrastructure.db.repositories import ChatRepository, TaskRepository, UserRepository
-
 
 log = structlog.get_logger(__name__)
 router = Router(name="author_review")
@@ -186,10 +186,8 @@ async def on_rework_comment(
     assignee = await users.get(task.assignee_user_id) if task.assignee_user_id else None
 
     # Сносим вспомогательное ForceReply-сообщение автора — чтобы не засорять.
-    try:
+    with suppress(TelegramBadRequest, TelegramForbiddenError):
         await message.delete()
-    except (TelegramBadRequest, TelegramForbiddenError):
-        pass
 
     # Живая карточка автора: тихий апдейт со статусом REWORK и текстом комментария.
     await upsert_card(

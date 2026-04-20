@@ -9,7 +9,6 @@ from sqlalchemy import create_engine, inspect
 from app import paths as paths_module
 from app.infrastructure.db.alembic_runner import upgrade_to_head
 
-
 EXPECTED_TABLES = {
     "users",
     "chats",

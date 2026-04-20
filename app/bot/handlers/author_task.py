@@ -37,11 +37,9 @@ from app.bot.texts.tasks import (
 from app.infrastructure.db.models import Task, User
 from app.infrastructure.db.repositories import (
     ChatMembershipRepository,
-    ChatRepository,
     TaskRepository,
     UserRepository,
 )
-
 
 log = structlog.get_logger(__name__)
 router = Router(name="author_task")
@@ -120,14 +118,12 @@ async def on_deadline_preset(
     if preset == "manual":
         await state.set_state(DeadlineInputFSM.waiting_for_value)
         await state.update_data(task_id=task.id)
-        try:
+        with suppress(TelegramBadRequest, TelegramForbiddenError):
             await bot.send_message(
                 chat_id=actor.telegram_user_id,
                 text="Напишите срок одним сообщением (например: «завтра 18:00», «в пятницу», «через 3 дня»).",
                 reply_markup=ForceReply(selective=False, input_field_placeholder="Срок"),
             )
-        except (TelegramBadRequest, TelegramForbiddenError):
-            pass
         await callback.answer()
         return
 

@@ -1,8 +1,8 @@
 from app.infrastructure.db.engine import (
+    apply_sqlite_pragmas,
     create_engine,
     create_session_factory,
-    apply_sqlite_pragmas,
 )
 from app.infrastructure.db.models import Base
 
-__all__ = ["Base", "create_engine", "create_session_factory", "apply_sqlite_pragmas"]
+__all__ = ["Base", "apply_sqlite_pragmas", "create_engine", "create_session_factory"]

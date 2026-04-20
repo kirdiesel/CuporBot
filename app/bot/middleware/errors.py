@@ -2,13 +2,13 @@
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
+from contextlib import suppress
 from typing import Any
 
 import structlog
 from aiogram import BaseMiddleware
 from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
 from aiogram.types import CallbackQuery, TelegramObject
-
 
 log = structlog.get_logger(__name__)
 
@@ -37,8 +37,6 @@ class ErrorMiddleware(BaseMiddleware):
             log.exception("handler.unhandled")
             # Callback queries need some response so the spinner disappears.
             if isinstance(event, CallbackQuery):
-                try:
+                with suppress(Exception):
                     await event.answer("Что-то сломалось, уже разбираемся.", show_alert=False)
-                except Exception:
-                    pass
             return None

@@ -23,7 +23,6 @@ from aiogram.types import InlineKeyboardMarkup
 
 from app.infrastructure.db.models import Task, User
 
-
 log = structlog.get_logger(__name__)
 Role = Literal["author", "executor"]
 

@@ -20,7 +20,6 @@ from app.config import (
 )
 from app.paths import CONFIG_PATH, ensure_data_dirs
 
-
 TIMEZONES = [
     "Europe/Moscow",
     "Europe/Kaliningrad",

@@ -10,12 +10,11 @@ SPEC §4.2 + ITER 4d:
 from __future__ import annotations
 
 import structlog
-from aiogram import F, Router
+from aiogram import Router
 from aiogram.types import CallbackQuery
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.bot.callback_data import GroupClaimCallback
-
 
 log = structlog.get_logger(__name__)
 router = Router(name="group_card")

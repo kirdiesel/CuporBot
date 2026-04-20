@@ -6,7 +6,6 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-
 Priority = Literal["high", "medium", "low", "none"]
 
 
@@ -71,5 +70,21 @@ class DetectionBatch(BaseModel):
     rationale_short: str | None = None
 
     @property
+    def first_task(self) -> DetectionResult | None:
+        return self.tasks[0] if self.tasks else None
+
+    @property
     def is_any_task(self) -> bool:
         return bool(self.tasks)
+
+    @property
+    def is_task(self) -> bool:
+        return self.first_task.is_task if self.first_task is not None else False
+
+    @property
+    def confidence(self) -> float:
+        return self.first_task.confidence if self.first_task is not None else 0.0
+
+    @property
+    def assignee_candidates(self) -> list[UserCandidate]:
+        return self.first_task.assignee_candidates if self.first_task is not None else []

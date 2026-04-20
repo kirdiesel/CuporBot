@@ -6,7 +6,6 @@ from html import escape
 from app.bot.premium_emoji import EID, pe
 from app.infrastructure.db.models import Chat, ChatSettings
 
-
 _REMINDER_MODE_LABEL = {
     "chat_only": "только в чат",
     "dm_only": "только в ЛС",
